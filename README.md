@@ -44,25 +44,149 @@ Le diagramme est disponible dans [`_docs/diagramme.svg`](_docs/diagramme.svg).
 
 ---
 
-## Installation
+## 1. Installation
 
-1. Copier le dossier `tp7-crud` dans `C:\xampp\htdocs`.
-2. Démarrer **Apache** et **MySQL** depuis le panneau de contrôle XAMPP.
-3. Importer la base :
+### 1.1 Placer le projet
 
-   ```bash
-   mysql -u root < database/tp7_crud.sql
-   ```
+```bash
+# Le projet doit être dans le dossier web de XAMPP
+cd C:\xampp\htdocs
+git clone https://github.com/Abdelmounaim12345/tp7-crud.git
+```
 
-   ou via **phpMyAdmin → Importer → `database/tp7_crud.sql`**.
-4. Ouvrir <http://localhost/tp7-crud/>.
+### 1.2 Démarrer les services
 
-La connexion PDO se configure dans [`database/connexion.php`](database/connexion.php)
-(hôte `127.0.0.1`, base `tp7_crud`, utilisateur `root`, mot de passe vide par défaut sous XAMPP).
+```bash
+# Depuis le panneau de contrôle XAMPP : démarrer Apache + MySQL
+# ou en ligne de commande :
+C:\xampp\apache\bin\httpd.exe
+C:\xampp\mysql\bin\mysqld.exe --defaults-file=C:\xampp\mysql\bin\my.ini --standalone
+```
+
+### 1.3 Créer la base de données
+
+```bash
+# Import du script SQL (création des 3 tables + données de test)
+cd C:\xampp\htdocs\tp7-crud
+C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < database/tp7_crud.sql
+```
+
+Équivalent via **phpMyAdmin** : `Importer` → `database/tp7_crud.sql`.
+
+### 1.4 Configurer la connexion
+
+La connexion PDO se configure dans [`database/connexion.php`](database/connexion.php) :
+
+```
+hôte       : 127.0.0.1
+base       : tp7_crud
+utilisateur: root
+mot de passe : (vide par défaut sous XAMPP)
+```
+
+### 1.5 Lancer l'application
+
+```bash
+# Avec Apache (recommandé)
+start http://localhost/tp7-crud/
+
+# Ou avec le serveur PHP intégré (développement)
+C:\xampp\php\php.exe -S 127.0.0.1:8080 -t C:\xampp\htdocs
+# puis http://127.0.0.1:8080/tp7-crud/
+```
 
 ---
 
-## Structure du projet
+## 2. Vérification de la base (ligne de commande)
+
+```bash
+# Ouvrir le client MySQL
+C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4
+
+# Dans l'invite mysql>
+```
+
+```sql
+SHOW DATABASES;
+USE tp7_crud;
+SHOW TABLES;
+```
+
+Résultat attendu :
+
+```
++--------------------+
+| Tables_in_tp7_crud |
++--------------------+
+| etudiants          |
+| formations         |
+| modules            |
++--------------------+
+```
+
+```sql
+-- Structure des tables
+DESCRIBE formations;
+DESCRIBE etudiants;
+DESCRIBE modules;
+```
+
+```sql
+-- Contrôle des clés étrangères
+SELECT CONSTRAINT_NAME, TABLE_NAME, COLUMN_NAME,
+       REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
+FROM information_schema.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'tp7_crud' AND REFERENCED_TABLE_NAME IS NOT NULL;
+```
+
+```sql
+-- Vérification des données et des relations (jointures)
+SELECT e.id_etudiant, e.nom, e.prenom, f.intitule AS formation
+FROM etudiants e
+INNER JOIN formations f ON f.id_formation = e.id_formation
+ORDER BY e.nom;
+
+SELECT m.libelle, m.volume_heures, f.intitule AS formation
+FROM modules m
+INNER JOIN formations f ON f.id_formation = m.id_formation;
+
+SELECT COUNT(*) AS nb_formations FROM formations;
+SELECT COUNT(*) AS nb_etudiants  FROM etudiants;
+SELECT COUNT(*) AS nb_modules    FROM modules;
+```
+
+```sql
+-- Test de l'intégrité référentielle : doit être REFUSÉ
+DELETE FROM formations WHERE id_formation = 1;
+-- ERROR 1451 (23000): Cannot delete or update a parent row:
+-- a foreign key constraint fails (fk_etudiant_formation)
+```
+
+---
+
+## 3. Vérification de l'environnement PHP
+
+```bash
+# Version de PHP
+C:\xampp\php\php.exe -v
+
+# Extensions nécessaires (pdo_mysql obligatoire)
+C:\xampp\php\php.exe -m | findstr /I "pdo mysql"
+
+# Test de la connexion PDO depuis la ligne de commande
+cd C:\xampp\htdocs\tp7-crud
+C:\xampp\php\php.exe -r "require 'database/connexion.php'; echo 'Connexion PDO OK - ' . $pdo->query('SELECT COUNT(*) FROM formations')->fetchColumn() . ' formations', PHP_EOL;"
+```
+
+Résultat attendu :
+
+```
+Connexion PDO OK - 4 formations
+```
+
+---
+
+## 4. Structure du projet
 
 ```
 tp7-crud/
@@ -78,12 +202,17 @@ tp7-crud/
 ├── etudiants/                index.php  create.php  edit.php  delete.php
 ├── modules/                  index.php  create.php  edit.php  delete.php
 ├── _docs/diagramme.svg       diagramme entité-association
-└── docs/                     captures d'écran + rapport PDF
+└── docs/                     captures d'écran
+```
+
+```bash
+# Afficher l'arborescence du projet
+tree /F /A
 ```
 
 ---
 
-## Fonctionnalités
+## 5. Fonctionnalités
 
 - **Read** : listes avec `SELECT`, `fetchAll(PDO::FETCH_ASSOC)` et `INNER JOIN` pour afficher l'intitulé de
   la formation au lieu de l'identifiant.
@@ -92,7 +221,7 @@ tp7-crud/
 - **Delete** : page de confirmation, `DELETE ... WHERE id = :id` et gestion des erreurs de clé étrangère.
 - Validation serveur des données, messages flash et navigation cohérente (accueil ↔ listes ↔ formulaires).
 
-## Sécurité
+## 6. Sécurité
 
 - Toutes les requêtes sont **préparées** (`prepare()` / `execute()`) : protection contre l'injection SQL.
 - `PDO::ATTR_EMULATE_PREPARES => false` : vraies requêtes préparées côté MySQL.
@@ -101,7 +230,7 @@ tp7-crud/
 
 ---
 
-## Tests réalisés
+## 7. Tests réalisés
 
 | Test | Résultat |
 |---|---|
@@ -112,6 +241,30 @@ tp7-crud/
 | Suppression ciblée (`WHERE id`) | OK |
 | Suppression d'une formation liée refusée (FK) | OK |
 | Navigation accueil ↔ listes ↔ formulaires | OK |
+
+---
+
+## 8. Commandes Git utilisées
+
+```bash
+cd C:\xampp\htdocs\tp7-crud
+
+git init -b main
+git add -A
+git commit -m "TP 7 - Conception et CRUD multi-entites (PHP, PDO, MySQL)"
+
+# Dépôt distant + envoi du code
+gh repo create tp7-crud --public --source=. --remote=origin --push
+
+# Ou avec un dépôt déjà créé
+git remote add origin https://github.com/Abdelmounaim12345/tp7-crud.git
+git push -u origin main
+
+# Vérifications
+git status
+git log --oneline
+git remote -v
+```
 
 ---
 
