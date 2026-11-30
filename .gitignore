@@ -1,0 +1,11 @@
+# Fichiers système / éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Dépendances (aucune ici, mais au cas où)
+vendor/
+node_modules/

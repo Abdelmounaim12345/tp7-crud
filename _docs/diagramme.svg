@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="600" fill="#f8fafc"/>
+  <text x="620" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#1e293b">Diagramme entité-association — Centre de formation</text>
+  <text x="620" y="80" text-anchor="middle" font-size="14" fill="#64748b">Trois entités · deux relations 1,N · clés primaires et clés étrangères</text>
+
+  <!-- ============ ETUDIANTS ============ -->
+  <g filter="url(#sh)">
+    <rect x="40" y="202" width="320" height="236" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <path d="M40 214a12 12 0 0 1 12-12h296a12 12 0 0 1 12 12v32H40z" fill="#4f46e5"/>
+    <text x="60" y="240" font-size="17" font-weight="700" fill="#ffffff">etudiants</text>
+    <text x="340" y="240" text-anchor="end" font-size="12" fill="#c7d2fe">N</text>
+
+    <text x="58" y="283" font-size="11" font-weight="700" fill="#b45309">PK</text>
+    <text x="86" y="283" font-size="13" fill="#1e293b">id_etudiant</text>
+    <text x="342" y="283" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+    <line x1="56" y1="295" x2="344" y2="295" stroke="#eef2f7"/>
+
+    <text x="86" y="317" font-size="13" fill="#1e293b">nom</text>
+    <text x="342" y="317" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(60)</text>
+    <line x1="56" y1="329" x2="344" y2="329" stroke="#eef2f7"/>
+
+    <text x="86" y="351" font-size="13" fill="#1e293b">prenom</text>
+    <text x="342" y="351" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(60)</text>
+    <line x1="56" y1="363" x2="344" y2="363" stroke="#eef2f7"/>
+
+    <text x="86" y="385" font-size="13" fill="#1e293b">email</text>
+    <text x="342" y="385" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(150)</text>
+    <line x1="56" y1="397" x2="344" y2="397" stroke="#eef2f7"/>
+
+    <text x="58" y="419" font-size="11" font-weight="700" fill="#0e7490">FK</text>
+    <text x="86" y="419" font-size="13" fill="#1e293b">id_formation</text>
+    <text x="342" y="419" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+  </g>
+
+  <!-- ============ FORMATIONS ============ -->
+  <g filter="url(#sh)">
+    <rect x="460" y="202" width="320" height="236" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <path d="M460 214a12 12 0 0 1 12-12h296a12 12 0 0 1 12 12v32H460z" fill="#312e81"/>
+    <text x="480" y="240" font-size="17" font-weight="700" fill="#ffffff">formations</text>
+
+    <text x="478" y="283" font-size="11" font-weight="700" fill="#b45309">PK</text>
+    <text x="506" y="283" font-size="13" fill="#1e293b">id_formation</text>
+    <text x="762" y="283" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+    <line x1="476" y1="295" x2="764" y2="295" stroke="#eef2f7"/>
+
+    <text x="506" y="317" font-size="13" fill="#1e293b">intitule</text>
+    <text x="762" y="317" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(120)</text>
+    <line x1="476" y1="329" x2="764" y2="329" stroke="#eef2f7"/>
+
+    <text x="506" y="351" font-size="13" fill="#1e293b">niveau</text>
+    <text x="762" y="351" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(60)</text>
+    <line x1="476" y1="363" x2="764" y2="363" stroke="#eef2f7"/>
+
+    <text x="506" y="385" font-size="13" fill="#1e293b">duree_mois</text>
+    <text x="762" y="385" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+    <line x1="476" y1="397" x2="764" y2="397" stroke="#eef2f7"/>
+
+    <text x="506" y="419" font-size="13" fill="#1e293b">frais</text>
+    <text x="762" y="419" text-anchor="end" font-size="12" fill="#94a3b8">DECIMAL(10,2)</text>
+  </g>
+
+  <!-- ============ MODULES ============ -->
+  <g filter="url(#sh)">
+    <rect x="880" y="202" width="320" height="236" rx="12" fill="#ffffff" stroke="#c7d2fe"/>
+    <path d="M880 214a12 12 0 0 1 12-12h296a12 12 0 0 1 12 12v32H880z" fill="#4f46e5"/>
+    <text x="900" y="240" font-size="17" font-weight="700" fill="#ffffff">modules</text>
+    <text x="1180" y="240" text-anchor="end" font-size="12" fill="#c7d2fe">N</text>
+
+    <text x="898" y="283" font-size="11" font-weight="700" fill="#b45309">PK</text>
+    <text x="926" y="283" font-size="13" fill="#1e293b">id_module</text>
+    <text x="1182" y="283" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+    <line x1="896" y1="295" x2="1184" y2="295" stroke="#eef2f7"/>
+
+    <text x="926" y="317" font-size="13" fill="#1e293b">libelle</text>
+    <text x="1182" y="317" text-anchor="end" font-size="12" fill="#94a3b8">VARCHAR(120)</text>
+    <line x1="896" y1="329" x2="1184" y2="329" stroke="#eef2f7"/>
+
+    <text x="926" y="351" font-size="13" fill="#1e293b">volume_heures</text>
+    <text x="1182" y="351" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+    <line x1="896" y1="363" x2="1184" y2="363" stroke="#eef2f7"/>
+
+    <text x="898" y="385" font-size="11" font-weight="700" fill="#0e7490">FK</text>
+    <text x="926" y="385" font-size="13" fill="#1e293b">id_formation</text>
+    <text x="1182" y="385" text-anchor="end" font-size="12" fill="#94a3b8">INT</text>
+  </g>
+
+  <!-- ============ RELATIONS ============ -->
+  <!-- relation etudiants vers formations -->
+  <line x1="360" y1="320" x2="460" y2="320" stroke="#64748b" stroke-width="2"/>
+  <text x="410" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">inscrit dans</text>
+  <text x="370" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5">N</text>
+  <text x="448" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">1</text>
+
+  <!-- relation modules vers formations -->
+  <line x1="880" y1="320" x2="780" y2="320" stroke="#64748b" stroke-width="2"/>
+  <text x="830" y="300" text-anchor="middle" font-size="12" font-weight="600" fill="#475569">contient</text>
+  <text x="868" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#4f46e5">N</text>
+  <text x="792" y="345" text-anchor="middle" font-size="14" font-weight="700" fill="#312e81">1</text>
+
+  <!-- ============ LEGENDE ============ -->
+  <rect x="40" y="500" width="1160" height="112" rx="10" fill="#eef2ff" stroke="#e0e7ff"/>
+  <text x="62" y="530" font-size="13" font-weight="700" fill="#312e81">Lecture du modèle</text>
+  <text x="62" y="556" font-size="13" fill="#334155">• Une formation accueille plusieurs étudiants (1,N) : la clé étrangère <tspan font-family="Consolas, monospace" fill="#0e7490">id_formation</tspan> est placée dans <tspan font-family="Consolas, monospace">etudiants</tspan>.</text>
+  <text x="62" y="580" font-size="13" fill="#334155">• Une formation contient plusieurs modules (1,N) : la clé étrangère <tspan font-family="Consolas, monospace" fill="#0e7490">id_formation</tspan> est placée dans <tspan font-family="Consolas, monospace">modules</tspan>.</text>
+  <text x="62" y="602" font-size="12" fill="#64748b">PK = clé primaire auto-incrémentée · FK = clé étrangère · Les deux FK pointent vers <tspan font-family="Consolas, monospace">formations.id_formation</tspan>.</text>
+</svg>
