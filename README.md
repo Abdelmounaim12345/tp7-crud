@@ -17,8 +17,7 @@ cadre du TP 7 de la Licence **Développement Web Full Stack & DevOps**.
 |---|---|
 | ![Diagramme](docs/captures/01-diagramme-entite-association.png) | ![phpMyAdmin](docs/captures/02-phpmyadmin-base-tp7_crud.png) |
 
-Toutes les captures sont dans [`docs/captures/`](docs/captures) et le rapport complet dans
-[`docs/Rapport_TP7_CRUD_PHP_PDO.pdf`](docs/Rapport_TP7_CRUD_PHP_PDO.pdf).
+Toutes les captures sont dans [`docs/captures/`](docs/captures).
 
 ---
 
